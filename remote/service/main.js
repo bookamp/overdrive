@@ -35,7 +35,7 @@ const localJournal=createJournal(store,'local-commands');
 const dispatcher=createDispatcher({queue,listGames:()=>filterGames({filters:NO_FILTERS,query:'',wishlist:[]}),getGame,editionsOf,
   storageRoots,freeBytes,driveName,diskUsage:root=>FileSystem.diskUsage(root),formatsOf:game=>formatIndex[game.id]||[],
   availableReleases:game=>game.releases.filter(release=>!pausedSource(release)),recommended:preferredRelease,version:VERSION,journal});
-const settings=store.get('settings')||{enabled:false,origin:'https://overdriveps5.dev'};
+const settings=store.get('settings')||{enabled:false,origin:'http://192.168.1.233:3080'};
 if(globalThis.__overdriveStandalone===true){settings.enabled=true;store.set('settings',settings);}
 const bridge=createBridge({http:Http,store,dispatcher,origin:settings.origin});
 if(settings.enabled)bridge.start();

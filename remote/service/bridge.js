@@ -5,7 +5,7 @@ import {snapshotDelta} from '../state-delta.js';
 
 // Outbound HTTPS only. Closing the browser or losing the relay never stops the local engine.
 export function createBridge({http,store,dispatcher,origin,delay=ms=>new Promise(r=>setTimeout(r,ms)),onChange=()=>{},now=Date.now,diagnostics=createDiagnostics('elf.bridge')}) {
-  if(!/^https:\/\/[^/?#]+$/.test(origin))throw new Error('The connection service must use an HTTPS origin.');
+  if(!/^https?:\/\/[^/?#]+$/.test(origin))throw new Error('The connection service must use an HTTP or HTTPS origin.');
   const savedPairing=store.get('paired-device');
   let stopped=true,generation=0,registering=null,credentials=store.get('relay'),results=[],pairing=[],state={connected:false,error:'',code:null,linked:savedPairing?.linked===true,deviceName:savedPairing?.name||''};
   let pairRequest=null,lastDevices=null,devicesRequest=null,pairingRevision=0;

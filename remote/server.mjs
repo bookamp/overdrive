@@ -138,7 +138,7 @@ export function createRemoteServer(options={}) {
 }
 if(process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1])===fileURLToPath(import.meta.url)) {
   const origin=process.env.OVERDRIVE_PUBLIC_ORIGIN||'https://overdriveps5.dev';
-  if(new URL(origin).protocol!=='https:')throw new Error('Public origin must use HTTPS.');
+  if(new URL(origin).protocol!=='https:'&&process.env.OVERDRIVE_ALLOW_HTTP!=='1')throw new Error('Public origin must use HTTPS.');
   const file=process.env.OVERDRIVE_RELAY_STORE||resolve(directory,'.local/relay.json');
   const server=createRemoteServer({origin,file,sqliteFile:process.env.OVERDRIVE_RELAY_SQLITE||file+'.sqlite',trustProxy:process.env.OVERDRIVE_TRUST_PROXY==='1'});
   // overdrive-drain-signal: deployments close streams before stopping a writer.
