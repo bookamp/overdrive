@@ -16,6 +16,7 @@ import {createStore,createJournal} from './store.js';
 import {createMailbox} from './mailbox.js';
 import {createBridge} from './bridge.js';
 import {createDiagnostics} from '../diagnostics.js';
+import {fetchUpdate} from '../../app/state/catalog-update.js';
 
 const directory='/data/ps5-react/PPSA99058/service';
 const diagnostics=createDiagnostics('elf.service');
@@ -39,6 +40,8 @@ const settings=store.get('settings')||{enabled:false,origin:'http://192.168.1.23
 if(globalThis.__overdriveStandalone===true){settings.enabled=true;store.set('settings',settings);}
 const bridge=createBridge({http:Http,store,dispatcher,origin:settings.origin});
 if(settings.enabled)bridge.start();
+void fetchUpdate();
+setInterval(()=>void fetchUpdate(),6*60*60*1000);
 if(globalThis.__overdriveStandalone===true) {
   // The ELF-only route can pair without ever opening the TV app. Approval takes
   // place on the console's browser using a short-lived, pairing-only grant.

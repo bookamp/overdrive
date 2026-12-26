@@ -11,7 +11,7 @@ import { isRecord, readJSON } from './read-json.js';
 import { FileSystem, Http } from '@ps5-react/core';
 import { stateDir } from './state-dir.js';
 
-  var URL2 = "https://raw.githubusercontent.com/MyLuxy/overdrive/catalog/catalog-update.json";
+  var URL2 = "http://192.168.1.233:3080/catalog-update.json";
   var DIR = stateDir();
   var FILE = `${DIR}/catalog-update.json`;
   var TAG = `${DIR}/catalog-update.etag`;
