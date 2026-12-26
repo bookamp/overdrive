@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Additional attribution term: see LICENSE-ATTRIBUTION.
 #include "network.hpp"
+#include "selfhost_proxy.hpp"
 #include "digest.hpp"
 #include "thread_name.hpp"
 #ifdef PROSPERO
@@ -559,6 +560,7 @@ bool configure_transport(void* handle, const std::string& url, bool follow_redir
   set(CURLOPT_LOW_SPEED_LIMIT, 1L); set(CURLOPT_LOW_SPEED_TIME, 30L);
   set(CURLOPT_TCP_KEEPALIVE, 1L);
 #ifdef PROSPERO
+  selfhost::apply_proxy(curl);
   set(CURLOPT_IPRESOLVE, static_cast<long>(CURL_IPRESOLVE_V4));
   set(CURLOPT_SOCKOPTFUNCTION, +[](void*, curl_socket_t fd, curlsocktype)->int {
     int enabled = 1;
